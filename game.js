@@ -17,6 +17,25 @@ const provinces = [
  {id:"guantanamo",name:"Guantánamo",city:"Guantánamo",desc:"Agricultura, café, cacao y actividad portuaria.",fare:3800,places:["Parque José Martí","Casa de la Cultura","Hospital Agostinho Neto","Terminal de ómnibus","Mercado agropecuario"],products:["café","cacao","coco"]},
  {id:"isla",name:"Isla de la Juventud",city:"Nueva Gerona",desc:"Pesca, agricultura, mármol y turismo natural.",fare:4200,places:["Parque de las Flores","Punta Francés","Hospital Héroes del Baire","Terminal marítima","Mercado municipal"],products:["pescado","cítricos","mármol"]}
 ];
+const provinceDetails={
+ pinar:{capital:"Pinar del Río",activity:"Tabaco, arroz, café, ganadería y cultivos varios",special:"Tabaco de Vueltabajo, mogotes y turismo de naturaleza",areas:["Pinar del Río","Viñales","Viñales rural","Consolación del Sur","San Juan y Martínez","Sandino"],places:["Parque de la Independencia","Catedral de San Rosendo","Fábrica de tabaco Francisco Donatién","Valle de Viñales","Mural de la Prehistoria","Cueva del Indio","Jardín Botánico de Pinar del Río","Hospital Abel Santamaría","Mercado agropecuario","Terminal de ómnibus","Zonas de cultivo de tabaco","Centro de elaboración de alimentos"]},
+ habana:{capital:"La Habana",activity:"Comercio, turismo, servicios, puerto, cultura e industria",special:"Centro histórico, Malecón, puerto y red comercial",areas:["Habana Vieja","Centro Habana","Vedado","Playa","Marianao","Cerro","10 de Octubre","Plaza de la Revolución"],places:["Parque Central","Capitolio Nacional","Paseo del Prado","Malecón habanero","Plaza de la Revolución","Necrópolis de Colón","Universidad de La Habana","Fábrica de Arte Cubano","Hospital Calixto García","Hospital Hermanos Ameijeiras","Mercado de Cuatro Caminos","Puerto de La Habana","Terminal de ómnibus","Zona comercial de Galiano"]},
+ matanzas:{capital:"Matanzas",activity:"Turismo, petróleo, azúcar, pesca, agricultura y servicios",special:"Varadero, bahía de Matanzas, Ciénaga de Zapata y Cuevas de Bellamar",areas:["Matanzas","Varadero","Cárdenas","Jovellanos","Colón","Jagüey Grande","Playa Larga","Playa Girón"],places:["Parque de la Libertad","Plaza de la Vigía","Teatro Sauto","Puente de la Concordia","Cuevas de Bellamar","Bahía de Matanzas","Varadero","Parque Josone","Playa Girón","Playa Larga","Ciénaga de Zapata","Hospital Faustino Pérez","Mercado municipal","Terminal de ómnibus","Zona industrial y petrolera"]},
+ cienfuegos:{capital:"Cienfuegos",activity:"Industria, azúcar, pesca, agricultura y turismo",special:"Puerto, refinería, producción de cemento y bahía natural",areas:["Cienfuegos","Cruces","Palmira","Cumanayagua","Rodas","Aguada de Pasajeros","Abreus","Lajas"],places:["Paseo del Prado","Parque José Martí","Teatro Tomás Terry","Palacio de Valle","Punta Gorda","Jardín Botánico","Laguna Guanaroca","Castillo de Jagua","Puerto de Cienfuegos","Hospital Gustavo Aldereguía","Mercado agropecuario","Terminal de ómnibus","Refinería y zona industrial"]},
+ villaclara:{capital:"Santa Clara",activity:"Agricultura, ganadería, industria y turismo",special:"Producción agropecuaria, lácteos, patrimonio y cayos del norte",areas:["Santa Clara","Sagua la Grande","Caibarién","Remedios","Placetas","Manicaragua","Camajuaní","Encrucijada"],places:["Parque Vidal","Monumento al Tren Blindado","Teatro La Caridad","Iglesia de San Juan de los Remedios","Cayería de Caibarién","Parque Leoncio Vidal","Universidad Central","Hospital Arnaldo Milián","Mercado agropecuario","Terminal de ómnibus","Planta láctea","Zona industrial"]},
+ ciego:{capital:"Ciego de Ávila",activity:"Agricultura, ganadería, agroindustria y turismo de cayos",special:"Piña, cítricos, producción pecuaria y Jardines del Rey",areas:["Ciego de Ávila","Morón","Chambas","Venezuela","Baraguá","Primero de Enero","Florencia","Bolivia","Ciro Redondo","Majagua"],places:["Parque Martí","Boulevard","Museo Provincial","Teatro Principal","Laguna de la Leche","Cayo Coco","Cayo Guillermo","Playa Pilar","Cayo Paredón Grande","Jardines del Rey","Hospital Antonio Luaces","Mercado agropecuario","Terminal de ómnibus","Zonas piñeras y citrícolas","Complejos ganaderos"]},
+ artemisa:{capital:"Artemisa",activity:"Agricultura, industria, comercio, logística y actividad portuaria",special:"Puerto del Mariel, tabaco, viandas y producción agropecuaria",areas:["Artemisa","Mariel","Guanajay","Bauta","San Antonio de los Baños","Güira de Melena","Alquízar","Bahía Honda"],places:["Parque Libertad de Artemisa","Iglesia de Artemisa","Puerto del Mariel","Zona Especial de Desarrollo Mariel","Playa de Baracoa","San Antonio de los Baños","Museo del Humor","Hospital Ciro Redondo","Mercado municipal","Terminal de ómnibus","Cooperativas agrícolas","Zona logística e industrial"]},
+ mayabeque:{capital:"San José de las Lajas",activity:"Agricultura, ganadería, ciencia e industria",special:"Leche, vegetales, carne e investigación agropecuaria",areas:["San José de las Lajas","Güines","San Nicolás","Nueva Paz","Melena del Sur","Jaruco","Madruga","Bejucal"],places:["Universidad Agraria de La Habana","Parque de San José","Balneario de San José","Castillo de Jaruco","Museo de Güines","Hospital Leopoldito Martínez","Mercado agropecuario","Terminal de ómnibus","Institutos de investigación","Cooperativas agrícolas","Zona industrial","Centro de acopio de leche"]},
+ sspiritus:{capital:"Sancti Spíritus",activity:"Arroz, tabaco, ganadería y turismo patrimonial",special:"Valle de los Ingenios, Trinidad, arroz y tabaco",areas:["Sancti Spíritus","Trinidad","Yaguajay","Jatibonico","Cabaiguán","Fomento","Taguasco","La Sierpe"],places:["Puente Yayabo","Parque Serafín Sánchez","Centro histórico de Trinidad","Plaza Mayor de Trinidad","Valle de los Ingenios","Playa Ancón","Topes de Collantes","Museo de Arte Colonial","Hospital Camilo Cienfuegos","Mercado agropecuario","Terminal de ómnibus","Zonas arroceras"]},
+ camaguey:{capital:"Camagüey",activity:"Ganadería, leche, agricultura e industria",special:"Tradición ganadera, producción láctea y turismo de playa",areas:["Camagüey","Florida","Nuevitas","Guáimaro","Vertientes","Santa Cruz del Sur","Sibanicú","Esmeralda"],places:["Parque Agramonte","Casino Campestre","Plaza del Carmen","Iglesia de Nuestra Señora de la Soledad","Cayo Sabinal","Playa Santa Lucía","Museo Ignacio Agramonte","Hospital Manuel Ascunce","Mercado agropecuario","Terminal de ómnibus","Complejos ganaderos","Puerto de Nuevitas"]},
+ lastunas:{capital:"Las Tunas",activity:"Ganadería, agricultura y producción azucarera",special:"Carne, leche, caña de azúcar, viandas y costa norte",areas:["Las Tunas","Puerto Padre","Manatí","Jobabo","Amancio","Colombia","Jesús Menéndez","Majibacoa"],places:["Parque Vicente García","Plaza Martiana","Fuente de las Antillas","Playa Covarrubias","Puerto de Manatí","Museo Provincial","Hospital Ernesto Guevara","Mercado agropecuario","Terminal de ómnibus","Complejos ganaderos","Zonas cañeras","Centro de acopio agrícola"]},
+ holguin:{capital:"Holguín",activity:"Turismo, minería, agricultura e industria",special:"Níquel, café, playas del norte y patrimonio cultural",areas:["Holguín","Gibara","Banes","Mayarí","Moa","Antilla","Rafael Freyre","Báguanos"],places:["Parque Calixto García","Loma de la Cruz","Playa Guardalavaca","Playa Esmeralda","Centro histórico de Gibara","Bahía de Nipe","Zona minera de Moa","Hospital Vladimir Ilich Lenin","Mercado agropecuario","Terminal de ómnibus","Aeropuerto Frank País","Zona industrial"]},
+ granma:{capital:"Bayamo",activity:"Arroz, caña de azúcar, ganadería y agricultura",special:"Producción arrocera, tradición azucarera y patrimonio histórico",areas:["Bayamo","Manzanillo","Niquero","Pilón","Jiguaní","Bartolomé Masó","Yara","Media Luna"],places:["Parque Céspedes","Casa Natal de Carlos Manuel de Céspedes","Paseo Bayamés","Plaza de la Patria","Playa Las Coloradas","Parque Nacional Desembarco del Granma","Malecón de Manzanillo","Hospital Carlos Manuel de Céspedes","Mercado agropecuario","Terminal de ómnibus","Zonas arroceras","Complejos azucareros"]},
+ santiago:{capital:"Santiago de Cuba",activity:"Puerto, industria, café, azúcar y turismo",special:"Actividad portuaria, café, patrimonio y turismo de montaña",areas:["Santiago de Cuba","Palma Soriano","Contramaestre","San Luis","Songo-La Maya","Segundo Frente","Guamá","Mella"],places:["Parque Céspedes","Castillo del Morro","Santuario de la Virgen del Cobre","Cuartel Moncada","Cementerio Santa Ifigenia","Gran Piedra","Playa Siboney","Museo Emilio Bacardí","Hospital Saturnino Lora","Puerto de Santiago","Mercado agropecuario","Terminal de ómnibus"]},
+ guantanamo:{capital:"Guantánamo",activity:"Café, cacao, coco, agricultura y puerto",special:"Café de montaña, cacao, coco y naturaleza de Baracoa",areas:["Guantánamo","Baracoa","Maisí","Imías","Caimanera","Yateras","El Salvador","Manuel Tames"],places:["Parque José Martí","Catedral Santa Catalina de Ricci","Paseo de la Fama","Baracoa","Catedral de Nuestra Señora de la Asunción","Yunque de Baracoa","Playa Maguana","Río Toa","Hospital Agostinho Neto","Mercado agropecuario","Terminal de ómnibus","Zonas de café y cacao"]},
+ isla:{capital:"Nueva Gerona",activity:"Pesca, agricultura, cítricos, mármol y turismo natural",special:"Punta Francés, áreas protegidas, pesca y producción citrícola",areas:["Nueva Gerona","Santa Fe","La Demajagua","La Fe","Cocodrilo","Cayo Largo del Sur"],places:["Parque de las Flores","Presidio Modelo","Punta Francés","Ciénaga de Lanier","Cayo Largo del Sur","Playa Bibijagua","Finca El Abra","Museo Municipal","Hospital Héroes del Baire","Mercado municipal","Terminal marítima de Nueva Gerona","Puerto de carga","Zona de producción citrícola"]}
+};
+
 const jobs=[
  {name:"Ayudante de mercado",pay:650,energy:20,req:null,desc:"Un trabajo básico para comenzar.",every:10,levels:[["Ayudante de mercado",650],["Dependiente",850],["Encargado",1100]]},
  {name:"Dependiente de cafetería",pay:850,energy:22,req:null,desc:"Atiende a los clientes.",every:10,levels:[["Dependiente",850],["Encargado",1100],["Administrador",1500]]},
@@ -39,7 +58,7 @@ const businesses=[
  {id:"tienda",name:"Tienda de productos",price:13000,income:1000,req:"administracion",desc:"Comercio de productos variados."},
  {id:"paladar",name:"Paladar",price:16000,income:1450,req:"gastronomia",desc:"Restaurante particular."},
  {id:"pizzeria",name:"Pizzería",price:14000,income:1250,req:"gastronomia",desc:"Prepara pizzas y comida."},
- {id:"apartamentos",name:"Apartamentos de alquiler",price:24000,income:1900,req:"administracion",desc:"Alquila habitaciones a visitantes."},
+ {id:"apartamentos",name:"Apartamentos de alquiler",price:24000,income:1900,req:"administracion",touristOnly:true,desc:"Alquila habitaciones a visitantes; requiere terreno turístico."},
  {id:"taller",name:"Taller mecánico",price:12000,income:1050,req:"mecanica",desc:"Repara motos y automóviles."},
  {id:"finca",name:"Finca agrícola",price:10000,income:850,req:"agricultura",desc:"Produce alimentos; disponible en provincias agrícolas."},
  {id:"vaqueria",name:"Vaquería",price:18000,income:1350,req:"agricultura",desc:"Produce leche y derivados."},
@@ -49,12 +68,100 @@ const businesses=[
  {id:"lavanderia",name:"Lavandería",price:8000,income:650,req:null,desc:"Lava ropa para los vecinos."},
  {id:"dulceria",name:"Dulcería",price:9000,income:760,req:"gastronomia",desc:"Dulces, cakes y postres."},
  {id:"gimnasio",name:"Gimnasio",price:20000,income:1550,req:"administracion",desc:"Entrenamiento y actividades físicas."},
- {id:"hotel",name:"Pequeño hostal",price:30000,income:2300,req:"administracion",desc:"Alojamiento para turistas."},
+ {id:"hotel",name:"Pequeño hostal",price:30000,income:2300,req:"administracion",touristOnly:true,desc:"Alojamiento para turistas; requiere terreno turístico."},
  {id:"reparacion",name:"Reparación de celulares",price:8500,income:700,req:"mecanica",desc:"Arregla teléfonos y equipos."},
  {id:"mercado",name:"Puesto agropecuario",price:7500,income:620,req:"agricultura",desc:"Vende frutas y viandas."},
- {id:"heladeria",name:"Heladería",price:11500,income:920,req:"gastronomia",desc:"Vende helados y batidos."}
+ {id:"heladeria",name:"Heladería",price:11500,income:920,req:"gastronomia",desc:"Vende helados y batidos."},
+
+ // Nuevos negocios acordados para Ciego de Ávila. Ingreso diario propuesto: 50% del precio (recuperación aproximada en 48 horas de juego).
+ {id:"fabrica_chocolate_local",name:"Fábrica de chocolate",price:1200000,income:600000,req:"administracion",provinceOnly:["ciego"],desc:"Procesa cacao y produce chocolate."},
+ {id:"fabrica_conservas",name:"Fábrica de conservas",price:900000,income:450000,req:"administracion",provinceOnly:["ciego"],desc:"Elabora conservas y productos envasados."},
+ {id:"fabrica_lacteos",name:"Fábrica de lácteos",price:1100000,income:550000,req:"administracion",provinceOnly:["ciego"],desc:"Procesa leche y derivados."},
+ {id:"fabrica_arroz",name:"Fábrica de arroz",price:1500000,income:750000,req:"administracion",provinceOnly:["ciego"],desc:"Procesa y envasa arroz."},
+ {id:"fabrica_azucar",name:"Fábrica de azúcar",price:1400000,income:700000,req:"administracion",provinceOnly:["ciego"],desc:"Procesa caña y produce azúcar."},
+ {id:"fabrica_carton",name:"Fábrica de cartón",price:1000000,income:500000,req:"administracion",provinceOnly:["ciego"],desc:"Produce láminas y cartón."},
+ {id:"fabrica_cajas",name:"Fábrica de cajas de cartón",price:850000,income:425000,req:"administracion",provinceOnly:["ciego"],desc:"Transforma cartón en cajas."},
+ {id:"fabrica_pienso",name:"Fábrica de pienso animal",price:1300000,income:650000,req:"administracion",provinceOnly:["ciego"],desc:"Produce alimento para animales."},
+ {id:"tienda_alimentos",name:"Tienda de alimentos",price:300000,income:150000,req:null,provinceOnly:["ciego"],desc:"Comercio de alimentos y productos básicos."},
+ {id:"supermercado",name:"Supermercado",price:1200000,income:600000,req:"administracion",provinceOnly:["ciego"],desc:"Tienda grande con variedad de productos."},
+ {id:"tienda_ropa",name:"Tienda de ropa",price:400000,income:200000,req:null,provinceOnly:["ciego"],desc:"Vende ropa y calzado."},
+ {id:"tienda_electrodomesticos",name:"Tienda de electrodomésticos",price:800000,income:400000,req:"administracion",provinceOnly:["ciego"],desc:"Vende equipos y electrodomésticos."},
+ {id:"ferreteria",name:"Ferretería",price:550000,income:275000,req:null,provinceOnly:["ciego"],desc:"Vende herramientas y materiales."},
+ {id:"tienda_telefonos",name:"Tienda de teléfonos",price:650000,income:325000,req:null,provinceOnly:["ciego"],desc:"Vende teléfonos y accesorios."},
+ {id:"taller_autos",name:"Taller de reparación de autos",price:500000,income:250000,req:"mecanica",provinceOnly:["ciego"],desc:"Repara automóviles y sus componentes."},
+ {id:"barberia_ciego",name:"Barbería",price:150000,income:75000,req:null,provinceOnly:["ciego"],desc:"Servicios de barbería y peluquería."},
+ {id:"lavanderia_ciego",name:"Lavandería",price:250000,income:125000,req:null,provinceOnly:["ciego"],desc:"Servicio de lavado de ropa."},
+ {id:"transporte_carga",name:"Empresa de transporte de carga",price:1000000,income:500000,req:"administracion",provinceOnly:["ciego"],desc:"Transporta mercancías entre negocios."},
+ {id:"hotel_turistico",name:"Hotel pequeño",price:900000,income:450000,req:"administracion",touristOnly:true,desc:"Alojamiento turístico; requiere un terreno en un destino turístico."},
+ {id:"hotel_grande",name:"Hotel grande",price:2400000,income:1200000,req:"administracion",touristOnly:true,desc:"Hotel de mayor capacidad; requiere terreno turístico."},
+ {id:"hostal_turistico",name:"Hostal turístico",price:450000,income:225000,req:null,touristOnly:true,desc:"Alojamiento pequeño; requiere terreno turístico."},
+ {id:"restaurante_turistico",name:"Restaurante turístico",price:600000,income:300000,req:"gastronomia",touristOnly:true,desc:"Restaurante para visitantes; requiere terreno turístico."},
+ {id:"excursiones",name:"Empresa de excursiones",price:750000,income:375000,req:null,touristOnly:true,desc:"Organiza excursiones; requiere terreno turístico."},
+ // Negocios propios de las cinco provincias que se están desarrollando.
+ {id:"habana_agencia",name:"Agencia de servicios y trámites",price:420000,income:210000,req:"administracion",provinceOnly:["habana"],desc:"Gestiona servicios y trámites para residentes y empresas."},
+ {id:"habana_imprenta",name:"Imprenta y diseño",price:560000,income:280000,req:null,provinceOnly:["habana"],desc:"Imprime carteles, documentos y materiales comerciales."},
+ {id:"habana_logistica",name:"Empresa de mensajería urbana",price:680000,income:340000,req:"administracion",provinceOnly:["habana"],desc:"Entrega paquetes y mercancías dentro de la capital."},
+ {id:"habana_restaurante",name:"Restaurante criollo",price:520000,income:260000,req:"gastronomia",provinceOnly:["habana"],desc:"Restaurante de comida cubana para residentes."},
+ {id:"pinar_tabaco",name:"Taller de torcido de tabaco",price:480000,income:240000,req:null,provinceOnly:["pinar"],desc:"Elabora tabacos con materia prima local."},
+ {id:"pinar_cafe",name:"Beneficio y tostado de café",price:620000,income:310000,req:"administracion",provinceOnly:["pinar"],desc:"Procesa, tuesta y empaca café."},
+ {id:"pinar_agro",name:"Centro de acopio agrícola",price:390000,income:195000,req:"agricultura",provinceOnly:["pinar"],desc:"Compra y distribuye viandas, frutas y hortalizas."},
+ {id:"pinar_muebles",name:"Carpintería de muebles rurales",price:310000,income:155000,req:null,provinceOnly:["pinar"],desc:"Fabrica muebles y artículos de madera."},
+ {id:"artemisa_logistica",name:"Empresa logística del Mariel",price:1100000,income:550000,req:"administracion",provinceOnly:["artemisa"],desc:"Almacena y mueve mercancías para negocios y transporte."},
+ {id:"artemisa_envases",name:"Fábrica de envases",price:760000,income:380000,req:"administracion",provinceOnly:["artemisa"],desc:"Produce envases para alimentos y comercios."},
+ {id:"artemisa_viandas",name:"Centro de selección de viandas",price:340000,income:170000,req:"agricultura",provinceOnly:["artemisa"],desc:"Clasifica y distribuye viandas y vegetales."},
+ {id:"artemisa_taller",name:"Taller de equipos agrícolas",price:590000,income:295000,req:"mecanica",provinceOnly:["artemisa"],desc:"Repara tractores y equipos agrícolas."},
+ {id:"matanzas_excursion",name:"Agencia de excursiones de Matanzas",price:680000,income:340000,req:null,provinceOnly:["matanzas"],desc:"Organiza recorridos culturales y naturales; no incluye hospedaje."},
+ {id:"matanzas_pesca",name:"Centro de procesamiento de pescado",price:720000,income:360000,req:"administracion",provinceOnly:["matanzas"],desc:"Limpia, conserva y distribuye productos pesqueros."},
+ {id:"matanzas_azucar",name:"Pequeña industria azucarera",price:950000,income:475000,req:"administracion",provinceOnly:["matanzas"],desc:"Procesa derivados de la caña de azúcar."},
+ {id:"matanzas_deporte",name:"Centro de actividades acuáticas",price:820000,income:410000,req:null,provinceOnly:["matanzas"],desc:"Ofrece actividades recreativas junto al mar; requiere ubicación costera autorizada."},
+ {id:"isla_citricos",name:"Empacadora de cítricos",price:640000,income:320000,req:"agricultura",provinceOnly:["isla"],desc:"Clasifica y empaca frutas cítricas."},
+ {id:"isla_pesca",name:"Planta de hielo y conservación pesquera",price:780000,income:390000,req:"administracion",provinceOnly:["isla"],desc:"Conserva pescado y abastece embarcaciones y comercios."},
+ {id:"isla_marmol",name:"Taller de mármol",price:900000,income:450000,req:"administracion",provinceOnly:["isla"],desc:"Corta y pule mármol para construcción y decoración."},
+ {id:"isla_transporte",name:"Empresa de transporte marítimo local",price:1250000,income:625000,req:"administracion",provinceOnly:["isla"],desc:"Transporta mercancías entre puntos autorizados de la Isla."},
+ // 40 negocios especializados añadidos para las otras diez provincias.
+ {id:"cienfuegos_cemento",name:"Planta de prefabricado y materiales",price:880000,income:440000,req:"administracion",provinceOnly:["cienfuegos"],desc:"Produce elementos de construcción para obras y viviendas."},
+ {id:"cienfuegos_astillero",name:"Taller naval y reparación de embarcaciones",price:760000,income:380000,req:"mecanica",provinceOnly:["cienfuegos"],desc:"Repara embarcaciones pequeñas y equipos del puerto."},
+ {id:"cienfuegos_conservas",name:"Procesadora de frutas y conservas",price:540000,income:270000,req:"agricultura",provinceOnly:["cienfuegos"],desc:"Procesa frutas y vegetales de la provincia."},
+ {id:"cienfuegos_pesca",name:"Centro de distribución pesquera",price:620000,income:310000,req:"administracion",provinceOnly:["cienfuegos"],desc:"Clasifica y distribuye pescado y mariscos."},
+ {id:"villa_lacteos",name:"Planta de productos lácteos",price:920000,income:460000,req:"administracion",provinceOnly:["villaclara"],desc:"Procesa leche, queso y yogur de la zona ganadera."},
+ {id:"villa_remedios",name:"Taller de instrumentos musicales",price:360000,income:180000,req:null,provinceOnly:["villaclara"],desc:"Fabrica y repara instrumentos para agrupaciones y escuelas."},
+ {id:"villa_ceramica",name:"Taller de cerámica artesanal",price:280000,income:140000,req:null,provinceOnly:["villaclara"],desc:"Elabora piezas decorativas y utilitarias."},
+ {id:"villa_central",name:"Centro de distribución agropecuaria",price:510000,income:255000,req:"agricultura",provinceOnly:["villaclara"],desc:"Acopia y distribuye productos agrícolas y ganaderos."},
+ {id:"maya_leche",name:"Centro de enfriamiento y acopio de leche",price:680000,income:340000,req:"agricultura",provinceOnly:["mayabeque"],desc:"Recibe, enfría y distribuye leche de las vaquerías."},
+ {id:"maya_semillas",name:"Empresa de semillas y viveros",price:420000,income:210000,req:"agricultura",provinceOnly:["mayabeque"],desc:"Produce posturas y semillas para agricultores."},
+ {id:"maya_investigacion",name:"Laboratorio agropecuario",price:780000,income:390000,req:"administracion",provinceOnly:["mayabeque"],desc:"Ofrece análisis y servicios técnicos al sector agrícola."},
+ {id:"maya_hortalizas",name:"Empacadora de vegetales",price:490000,income:245000,req:"agricultura",provinceOnly:["mayabeque"],desc:"Lava, clasifica y empaca hortalizas."},
+ {id:"ss_arroz",name:"Secadero y molino de arroz",price:980000,income:490000,req:"administracion",provinceOnly:["sspiritus"],desc:"Seca, descascara y envasa arroz."},
+ {id:"ss_tabaco",name:"Centro de beneficio de tabaco",price:640000,income:320000,req:"agricultura",provinceOnly:["sspiritus"],desc:"Clasifica y prepara hojas de tabaco."},
+ {id:"ss_turismo",name:"Agencia de excursiones patrimoniales",price:520000,income:260000,req:null,provinceOnly:["sspiritus"],desc:"Organiza visitas culturales en Trinidad y el Valle de los Ingenios."},
+ {id:"ss_muebles",name:"Carpintería de muebles",price:350000,income:175000,req:null,provinceOnly:["sspiritus"],desc:"Fabrica muebles y puertas con madera autorizada."},
+ {id:"cam_leche",name:"Complejo de procesamiento lácteo",price:1050000,income:525000,req:"administracion",provinceOnly:["camaguey"],desc:"Procesa leche y produce derivados."},
+ {id:"cam_carnicos",name:"Planta de productos cárnicos",price:1180000,income:590000,req:"administracion",provinceOnly:["camaguey"],desc:"Procesa y conserva productos cárnicos."},
+ {id:"cam_salinas",name:"Centro de distribución de sal",price:460000,income:230000,req:"administracion",provinceOnly:["camaguey"],desc:"Empaca y distribuye sal para comercios y alimentos."},
+ {id:"cam_artesania",name:"Taller de artesanía y talabartería",price:330000,income:165000,req:null,provinceOnly:["camaguey"],desc:"Elabora artículos de cuero y artesanía local."},
+ {id:"tunas_azucar",name:"Planta de derivados de la caña",price:970000,income:485000,req:"administracion",provinceOnly:["lastunas"],desc:"Elabora derivados y subproductos de la caña."},
+ {id:"tunas_carne",name:"Centro de procesamiento ganadero",price:1120000,income:560000,req:"administracion",provinceOnly:["lastunas"],desc:"Procesa y distribuye productos ganaderos."},
+ {id:"tunas_miel",name:"Centro de apicultura y envasado de miel",price:390000,income:195000,req:"agricultura",provinceOnly:["lastunas"],desc:"Recolecta y envasa miel y derivados apícolas."},
+ {id:"tunas_viandas",name:"Almacén y distribución de viandas",price:440000,income:220000,req:"agricultura",provinceOnly:["lastunas"],desc:"Acopia viandas y las distribuye a mercados."},
+ {id:"holguin_nickel",name:"Servicios y suministros mineros",price:1350000,income:675000,req:"administracion",provinceOnly:["holguin"],desc:"Suministra piezas y servicios a la actividad minera."},
+ {id:"holguin_cafe",name:"Beneficio y tostado de café",price:610000,income:305000,req:"agricultura",provinceOnly:["holguin"],desc:"Procesa y empaca café de zonas montañosas."},
+ {id:"holguin_pesca",name:"Procesadora de productos del mar",price:760000,income:380000,req:"administracion",provinceOnly:["holguin"],desc:"Conserva y distribuye productos pesqueros."},
+ {id:"holguin_turismo",name:"Agencia de excursiones del litoral",price:690000,income:345000,req:null,provinceOnly:["holguin"],desc:"Organiza excursiones a playas y sitios naturales; no incluye hospedaje."},
+ {id:"granma_arroz",name:"Molino y empacadora de arroz",price:990000,income:495000,req:"administracion",provinceOnly:["granma"],desc:"Procesa y empaca arroz de la provincia."},
+ {id:"granma_azucar",name:"Fábrica de derivados azucareros",price:1080000,income:540000,req:"administracion",provinceOnly:["granma"],desc:"Procesa caña y produce derivados."},
+ {id:"granma_pesca",name:"Centro de conservación de pescado",price:570000,income:285000,req:"administracion",provinceOnly:["granma"],desc:"Conserva pescado y abastece comercios costeros."},
+ {id:"granma_agro",name:"Centro de acopio de productos agrícolas",price:430000,income:215000,req:"agricultura",provinceOnly:["granma"],desc:"Recibe, clasifica y distribuye cosechas."},
+ {id:"santiago_cafe",name:"Tostadora y empacadora de café",price:720000,income:360000,req:"agricultura",provinceOnly:["santiago"],desc:"Procesa café de las zonas montañosas."},
+ {id:"santiago_portuario",name:"Empresa de servicios portuarios",price:1450000,income:725000,req:"administracion",provinceOnly:["santiago"],desc:"Ofrece servicios logísticos y de carga en el puerto."},
+ {id:"santiago_ron",name:"Planta de bebidas y derivados de caña",price:1150000,income:575000,req:"administracion",provinceOnly:["santiago"],desc:"Elabora productos derivados de la caña."},
+ {id:"santiago_artesania",name:"Taller de instrumentos y artesanía",price:390000,income:195000,req:null,provinceOnly:["santiago"],desc:"Elabora instrumentos y artículos artesanales."},
+ {id:"guantanamo_cacao",name:"Centro de beneficio de cacao",price:690000,income:345000,req:"agricultura",provinceOnly:["guantanamo"],desc:"Fermenta, seca y prepara cacao para su venta."},
+ {id:"guantanamo_coco",name:"Procesadora de coco",price:580000,income:290000,req:"administracion",provinceOnly:["guantanamo"],desc:"Procesa coco y obtiene productos alimentarios."},
+ {id:"guantanamo_cafe",name:"Beneficio de café de montaña",price:740000,income:370000,req:"agricultura",provinceOnly:["guantanamo"],desc:"Clasifica, seca y empaca café."},
+ {id:"guantanamo_pesca",name:"Centro pesquero y de hielo",price:630000,income:315000,req:"administracion",provinceOnly:["guantanamo"],desc:"Conserva capturas y abastece comercios costeros."},
 ];
 let state=null;
+window.getWlcState=()=>state;
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.floor(n).toLocaleString("es-ES")+" CUP";
 function save(){localStorage.setItem("wlc_save",JSON.stringify(state));render();}
@@ -71,25 +178,71 @@ function start(){
  if(state.homeType)log("Comenzaste viviendo en la casa de tus abuelos. La vivienda no es de tu propiedad.");
  localStorage.setItem("wlc_save",JSON.stringify(state));showGame();notify("¡Tu comienzo aleatorio ha sido sorteado!");
 }
-function showGame(){$("startScreen").classList.add("hidden");$("gameScreen").classList.remove("hidden");render();}
+function showGame(){$("startScreen").classList.add("hidden");$("gameScreen").classList.remove("hidden");render();if(window.startWorld3D)window.startWorld3D();}
 function render(){
  if(!state)return;const p=province();
  $("moneyTop").textContent=fmt(state.money);$("dayTop").textContent="Día "+state.day;
  $("hello").textContent="¡Hola, "+state.name+"!";$("profileLine").textContent=state.classe+" · "+p.name+" · Dólar del juego: "+state.usd+" CUP";
  $("houseStatus").textContent=state.homeType==="Casa de los abuelos"?"🏠 Casa de tus abuelos":state.ownedHouse?"🏠 Casa propia":state.house?"🏠 Tienes vivienda":"🏚️ No tienes casa";
- $("cityName").textContent=p.city;$("cityDesc").textContent=p.desc;
+ $("cityName").textContent=p.city;const detail=provinceDetails[p.id];$("cityDesc").textContent=p.desc+" · Actividad: "+detail.activity+". Especialidad: "+detail.special+".";
  $("money").textContent=fmt(state.money);$("day").textContent=state.day;$("energy").textContent=state.energy+"%";$("career").textContent=state.career.length?state.career.join(", "):"Ninguno";
- $("places").innerHTML=p.places.map((x,i)=>`<div class="place"><b>${["🌳","🏛️","🏥","🛒","🏭","🏙️"][i%6]} ${x}</b><small>En ${p.city}</small></div>`).join("");
+ $("places").innerHTML=(provinceDetails[p.id].areas?`<div class="place province-areas"><b>📍 Municipios y zonas</b><small>${provinceDetails[p.id].areas.join(" · ")}</small></div>`:"")+provinceDetails[p.id].places.map((x,i)=>`<div class="place"><b>${["🌳","🏛️","🏥","🛒","🏭","🏙️"][i%6]} ${x}</b><small>Zona de ${p.name}</small></div>`).join("");
  $("log").innerHTML=state.logs.map(x=>`<div>${x}</div>`).join("")||"Todavía no hay actividad.";
  $("jobs").innerHTML=jobs.map(j=>{let ok=!j.req||state.career.includes(j.req);let emp=state.employment&&state.employment[j.name];let level=emp?Math.min(emp.level,j.levels.length-1):0;return card(j.name,j.desc+" Pago inicial: "+fmt(j.pay)+"/turno. Ascenso cada "+j.every+" turnos.",ok?(state.currentJob===j.name?"Trabajar":"Aceptar y trabajar"):"Estudiar primero",!ok,`workJob('${j.name}')`)+(emp?`<p class="tag">Puesto: ${j.levels[level][0]} · Turnos: ${emp.turns}</p>`:"")}).join("");
  $("courses").innerHTML=courses.map(c=>{let done=state.career.includes(c.id),active=state.study&&state.study.id===c.id;return card(c.name,c.desc+" Matrícula: "+fmt(c.cost)+". Duración: "+c.days+" días.",done?"Completado":active?"En curso":"Matricularse",done||!!state.study,`enroll('${c.id}')`)+(active?`<p class="tag">Progreso: ${state.study.progress}/${c.days} clases</p>`:"")}).join("");
- $("businesses").innerHTML=businesses.map(b=>{let req=!b.req||state.career.includes(b.req),area= b.id!=="finca"&&b.id!=="vaqueria"||!["habana"].includes(state.province);return card(b.name,b.desc+" Local: "+fmt(b.price)+" · Ganancia diaria estimada: "+fmt(b.income)+". "+(b.req?"Carrera requerida: "+courses.find(c=>c.id===b.req).name+".":"Sin carrera requerida."),!req?"Requiere estudios":!area?"No disponible aquí":"Comprar local",!req||!area||state.money<b.price,`openBusiness('${b.id}')`)}).join("");
+ $("businesses").innerHTML=businesses.map(b=>{let req=!b.req||state.career.includes(b.req),area=(!b.provinceOnly||b.provinceOnly.includes(state.province))&&!b.touristOnly&&(b.id!=="finca"&&b.id!=="vaqueria"||state.province!=="habana"),label=b.touristOnly?"Requiere terreno turístico":!area?"No disponible en esta provincia":!req?"Requiere estudios":"Comprar local";return card(b.name,b.desc+" Local: "+fmt(b.price)+" · Ganancia diaria estimada: "+fmt(b.income)+". "+(b.req?"Carrera requerida: "+courses.find(c=>c.id===b.req).name+".":"Sin carrera requerida."),label,!req||!area||state.money<b.price,`openBusiness('${b.id}')`)}).join("");
  $("myBusinesses").innerHTML=state.businesses.length?state.businesses.map(b=>`<div class="item"><b>${b.name}</b><p>${provinceName(b.province)} · Ingreso diario: ${fmt(b.income)}</p></div>`).join(""):"Todavía no tienes negocios.";
- $("destinations").innerHTML=provinces.filter(x=>x.id!==state.province).map(x=>card(x.name,x.desc+" Guagua interprovincial · Pasaje: "+fmt(x.fare)+".", "Comprar pasaje y viajar",state.money<x.fare||state.energy<15,`travel('${x.id}')`)).join("");
+ $("destinations").innerHTML=provinces.filter(x=>x.id!==state.province).map(x=>card(x.name,x.desc+" Actividad: "+provinceDetails[x.id].activity+". Especialidad: "+provinceDetails[x.id].special+". Guagua interprovincial · Pasaje: "+fmt(x.fare)+".", "Comprar pasaje y viajar",state.money<x.fare||state.energy<15,`travel('${x.id}')`)).join("");
  $("transportOptions").innerHTML=transportCards();
  const goods=[{n:"Canasta de alimentos",d:"Recupera energía y alimentación.",price:450,act:"food"},{n:"Descansar en casa",d:"Recupera energía. Necesitas una casa.",price:0,act:"rest"},{n:"Comprar una casa propia",d:"Compra una vivienda que será de tu propiedad.",price:22000,act:"house"}];
  $("shopping").innerHTML=goods.map(g=>card(g.n,g.d+" Precio: "+fmt(g.price),g.act==="rest"?"Descansar":"Comprar",g.act==="house"?(state.ownedHouse||state.money<g.price):g.act==="food"?state.money<g.price:!state.house,`buy('${g.act}')`)).join("");
+ renderCars();
 }
+
+// Concesionario: inventario limitado local para los tres deportivos más caros.
+const carCatalog=[
+ {id:"moskvich",name:"Moskvich",kind:"Clásico cubano",price:180000,speed:110,fuel:8},
+ {id:"almendron",name:"Almendrón",kind:"Clásico cubano",price:250000,speed:120,fuel:12},
+ {id:"lada_clasico",name:"Lada clásico",kind:"Clásico cubano",price:220000,speed:125,fuel:9},
+ {id:"lada_2101",name:"Lada 2101",kind:"Clásico cubano",price:160000,speed:115,fuel:8},
+ {id:"corolla",name:"Toyota Corolla",kind:"Moderno",price:1200000,speed:180,fuel:7},
+ {id:"kia_rio",name:"Kia Rio",kind:"Moderno",price:950000,speed:175,fuel:6},
+ {id:"elantra",name:"Hyundai Elantra",kind:"Moderno",price:1400000,speed:190,fuel:7},
+ {id:"rav4",name:"Toyota RAV4",kind:"Moderno",price:2000000,speed:185,fuel:9},
+ {id:"mustang",name:"Ford Mustang Shelby",kind:"Deportivo",price:3500000,speed:290,fuel:15},
+ {id:"gtr",name:"Nissan GT-R",kind:"Deportivo",price:4000000,speed:315,fuel:16},
+ {id:"porsche",name:"Porsche 911",kind:"Deportivo",price:4500000,speed:310,fuel:14},
+ {id:"corvette",name:"Chevrolet Corvette C8",kind:"Deportivo",price:5000000,speed:312,fuel:15},
+ {id:"amg",name:"Mercedes-AMG GT",kind:"Deportivo",price:5500000,speed:315,fuel:16},
+ {id:"r8",name:"Audi R8",kind:"Deportivo",price:6000000,speed:330,fuel:17},
+ {id:"huracan",name:"Lamborghini Huracán",kind:"Deportivo",price:7500000,speed:325,fuel:18},
+ {id:"ferrari488",name:"Ferrari 488",kind:"Deportivo",price:8000000,speed:330,fuel:18,limit:20},
+ {id:"mclaren720",name:"McLaren 720S",kind:"Deportivo",price:9000000,speed:341,fuel:19,limit:20},
+ {id:"bugatti",name:"Bugatti Chiron",kind:"Deportivo",price:15000000,speed:420,fuel:25,limit:20}
+];
+function carStock(){try{return JSON.parse(localStorage.getItem("wlc_car_stock")||"{}");}catch(e){return {};}}
+function renderCars(){
+ if(!state||!$("carMarket"))return;
+ if(!Array.isArray(state.cars))state.cars=[];
+ const stock=carStock();
+ $("carMarket").innerHTML=["Clásico cubano","Moderno","Deportivo"].map(kind=>`<h3>${kind}</h3>`+carCatalog.filter(c=>c.kind===kind).map(c=>{
+  const sold=stock[c.id]||0,remaining=c.limit===undefined?null:Math.max(0,c.limit-sold);
+  const status=c.limit===undefined?"Inventario ilimitado":`Disponibles en este dispositivo: ${remaining} de ${c.limit}`;
+  return `<div class="item"><b>${c.name}</b><p>Precio: ${fmt(c.price)} · Velocidad máxima: ${c.speed} km/h · Consumo: ${c.fuel} L/100 km.</p><small>${status}</small><button ${state.money<c.price||(remaining!==null&&remaining<=0)?"disabled":""} onclick="buyCar('${c.id}')">Comprar auto</button></div>`;
+ }).join("")).join("");
+ $("myCars").innerHTML=state.cars.length?state.cars.map(c=>`<div class="item"><b>${c.name}</b><p>${c.kind} · Velocidad máxima: ${c.speed} km/h.</p></div>`).join(""):"Todavía no has comprado ningún auto.";
+}
+function buyCar(id){
+ const c=carCatalog.find(x=>x.id===id);if(!c)return;
+ if(!Array.isArray(state.cars))state.cars=[];
+ const stock=carStock();
+ if(c.limit!==undefined&&(stock[id]||0)>=c.limit)return notify("Se agotaron las 20 unidades de este modelo.");
+ if(!spend(c.price))return;
+ state.cars.push({id:c.id,name:c.name,kind:c.kind,speed:c.speed,fuel:c.fuel});
+ if(c.limit!==undefined){stock[id]=(stock[id]||0)+1;localStorage.setItem("wlc_car_stock",JSON.stringify(stock));}
+ log("Compraste un " + c.name + ".");save();renderCars();notify("¡Auto comprado!");
+}
+
 function provinceName(id){return provinces.find(p=>p.id===id)?.name||id;}
 function card(title,desc,button,disabled,action){return `<div class="item"><h3>${title}</h3><p>${desc}</p><button ${disabled?"disabled":""} onclick="${action}">${button}</button></div>`;}
 function spend(n){if(state.money<n){notify("No tienes suficiente dinero.");return false;}state.money-=n;return true;}
@@ -112,8 +265,8 @@ function workJob(name){
  save();notify(promoted?"¡Felicidades! Has ascendido a "+j.levels[emp.level][0]+".":"Trabajo terminado: +"+fmt(pay));
 }
 function enroll(id){let c=courses.find(x=>x.id===id);if(state.study)return notify("Ya estás estudiando otra carrera.");if(state.career.includes(id))return;if(!spend(c.cost))return;state.study={id,progress:0,days:c.days};log("Te matriculaste en "+c.name+". Avanza una clase cada día.");save();notify("¡Te matriculaste!");}
-function openBusiness(id){let b=businesses.find(x=>x.id===id);if(b.req&&!state.career.includes(b.req))return notify("Necesitas completar los estudios requeridos.");if(b.id==="finca"&&state.province==="habana")return notify("No puedes abrir una finca rural en La Habana.");if(!spend(b.price))return;state.businesses.push({...b,province:state.province});log("Abriste: "+b.name+" en "+province().name+".");save();notify("¡Negocio abierto! Ganará dinero cada día.");}
-function travel(id){let dest=provinces.find(x=>x.id===id);if(!spend(dest.fare))return;if(state.energy<15)return notify("No tienes energía suficiente.");state.energy-=15;state.province=id;log("Viajaste a "+dest.name+" en transporte interprovincial.");save();notify("Llegaste a "+dest.name+" 🚌");}
+function openBusiness(id){let b=businesses.find(x=>x.id===id);if(!b)return;if(b.touristOnly)return notify("Primero necesitas comprar un terreno en un destino turístico. Esa compra se añadirá en la actualización del sistema turístico.");if(b.provinceOnly&&!b.provinceOnly.includes(state.province))return notify("Este negocio solo está disponible en la provincia indicada en su ficha.");if(b.req&&!state.career.includes(b.req))return notify("Necesitas completar los estudios requeridos.");if(b.id==="finca"&&state.province==="habana")return notify("No puedes abrir una finca rural en La Habana.");if(!spend(b.price))return;state.businesses.push({...b,province:state.province});log("Abriste: "+b.name+" en "+province().name+".");save();notify("¡Negocio abierto! Ganará dinero cada día.");}
+function travel(id){let dest=provinces.find(x=>x.id===id);if(!spend(dest.fare))return;if(state.energy<15)return notify("No tienes energía suficiente.");state.energy-=15;state.province=id;log("Viajaste a "+dest.name+" en transporte interprovincial.");save();if(window.updateWorld3D)window.updateWorld3D();notify("Llegaste a "+dest.name+" 🚌");}
  
 function transportCards(){
  const local=[{id:"guagua_urbana",name:"Guagua urbana",fare:80,desc:"Recorre distintos puntos de tu ciudad."},{id:"almendron",name:"Almendrón",fare:250,desc:"Taxi compartido por rutas urbanas."},{id:"taxi",name:"Taxi",fare:600,desc:"Viaje directo por la ciudad."},{id:"bicitaxi",name:"Bicitaxi",fare:150,desc:"Trayectos cortos por la ciudad."}];
@@ -244,3 +397,62 @@ function buyEnergy(id,price,name){if(state.energyItems.includes(id))return notif
 const oldShowGame=showGame;
 showGame=function(){ensurePhoneData();oldShowGame();$("phoneFab").classList.remove("hidden");};
 $("phoneFab").addEventListener("click",openPhone);
+
+/* Fincas, producción agrícola y fábricas */
+const farmTypes=[
+ {id:"viandas",name:"Finca de viandas",small:100000,rate:100,unit:"kg",price:20,products:["viandas"]},
+ {id:"frutas",name:"Finca de frutas",small:100000,rate:200,unit:"frutas",products:["piña","naranja","mango","guayaba","fruta bomba","plátano"],prices:{"piña":10,"naranja":3,"mango":5,"guayaba":5,"fruta bomba":2,"plátano":8}},
+ {id:"arroz",name:"Finca de arroz",small:200000,rate:25,unit:"kg",price:200,products:["arroz"]},
+ {id:"cacao",name:"Finca de cacao",small:150000,rate:20,unit:"kg",price:150,products:["cacao"]},
+ {id:"cafe",name:"Finca de café",small:300000,rate:25,unit:"kg",price:230,products:["café"]},
+ {id:"tabaco",name:"Finca de tabaco",small:300000,rate:25,unit:"kg",price:250,products:["tabaco"]},
+ {id:"cana",name:"Finca de caña de azúcar",small:300000,rate:23,unit:"kg",price:260,products:["caña de azúcar"]}
+];
+const farmSizes=[
+ {id:"pequena",name:"Pequeña",area:.1,mult:1,crops:1},
+ {id:"mediana",name:"Mediana",area:.5,mult:2.2,crops:2},
+ {id:"grande",name:"Grande",area:1,mult:4.84,crops:3},
+ {id:"gigante",name:"Gigante",area:5,mult:10.648,crops:4},
+ {id:"enorme",name:"Enorme",area:10,mult:23.4256,crops:6}
+];
+const factoryTypes=[
+ {id:"arroz",name:"Procesadora de arroz",area:1,cost:800000,recipe:"100 kg de arroz → 1 saco de 100 kg (27 000 CUP) o 2 sacos de 50 kg (11 000 CUP cada uno)."},
+ {id:"chocolate",name:"Fábrica de chocolate",area:1,cost:1200000,recipe:"Cada barra necesita 0,2 kg de cacao y 0,5 litros de leche. Precio: 300 CUP."},
+ {id:"cafe",name:"Fábrica de café",area:1,cost:900000,recipe:"Paquetes: 1 kg = 1 200 CUP; 500 g = 600 CUP; 250 g = 350 CUP. Cada paquete usa 50 g de nylon."},
+ {id:"cigarros",name:"Fábrica de cigarros",area:1,cost:1000000,recipe:"1 kg de tabaco → 1 caja de 20 cigarros. Venta: 1 100 CUP; caja de cartón: 30 CUP."},
+ {id:"azucar",name:"Fábrica de azúcar",area:1,cost:1100000,recipe:"Receta y precio del azúcar pendientes de definir."},
+ {id:"viandas",name:"Procesadora de viandas",area:.5,cost:350000,recipe:"Productos, receta y precios pendientes de definir."},
+ {id:"jugos",name:"Fábrica de jugos y conservas",area:.5,cost:400000,recipe:"Productos, receta y precios pendientes de definir."}
+];
+const finishedPrices={"saco de arroz 100 kg":27000,"saco de arroz 50 kg":11000,"barra de chocolate":300,"paquete de café 1 kg":1200,"paquete de café 500 g":600,"paquete de café 250 g":350,"caja de 20 cigarros":1100};
+function farmInit(){if(!state.farms)state.farms=[];if(!state.factories)state.factories=[];if(!state.farmStock)state.farmStock={};}
+function farmPrice(f,z){return Math.round(f.small*Math.pow(2.2,farmSizes.findIndex(s=>s.id===z.id)));}
+function renderFarms(){
+ if(!state)return;farmInit();
+ $("farmMarket").innerHTML=`<h3>Comprar fincas</h3><div class="cards">${farmTypes.map(f=>`<div class="item"><b>${f.name}</b><p>Producción base: ${f.rate} ${f.unit}/hora en finca pequeña.</p><div class="farm-size-list">${farmSizes.map(z=>`<button onclick="buyFarm('${f.id}','${z.id}')">${z.name} · ${z.area} km²<br>${fmt(farmPrice(f,z))}</button>`).join("")}</div></div>`).join("")}</div><h3>Fábricas disponibles</h3><div class="cards">${factoryTypes.map(f=>`<div class="item"><b>${f.name}</b><p>Terreno: ${f.area} km² · Construcción: ${fmt(f.cost)}</p><small>${f.recipe}</small></div>`).join("")}</div><p class="notice">Todas las fábricas necesitan electricidad. Si no hay electricidad, no pueden producir.</p>`;
+ $("myFarms").innerHTML=(state.farms.length?state.farms.map((f,i)=>{
+  const def=farmTypes.find(x=>x.id===f.type),z=farmSizes.find(x=>x.id===f.size),used=(f.factories||[]).reduce((n,id)=>n+(factoryTypes.find(x=>x.id===id)?.area||0),0),crops=f.crops||def.products.slice(0,1);
+  return `<div class="item"><b>${def.name} · ${z.name}</b><p>${provinceName(f.province)} · ${z.area} km² · Producción total: ${(def.rate*z.mult).toFixed(1)} ${def.unit}/hora.</p><p>Cultivos: ${crops.join(", ")}</p><p>Terreno usado: ${used} de ${z.area} km².</p>${def.products.length>1?`<label>Selecciona hasta ${z.crops} cultivos</label><select id="farmCrop${i}" multiple size="6">${def.products.map(c=>`<option value="${c}" ${crops.includes(c)?"selected":""}>${c}</option>`).join("")}</select><button onclick="setFarmCrops(${i})">Guardar cultivos</button>`:""}<h4>Construir fábrica en este terreno</h4>${factoryTypes.map(x=>`<button ${used+x.area>z.area?"disabled":""} onclick="buildFactory(${i},'${x.id}')">${x.name} · ${x.area} km² · ${fmt(x.cost)}</button>`).join("")}</div>`;
+ }).join(""):"Todavía no tienes fincas. Compra una para comenzar.")+
+ (state.factories.length?`<h3>Fábricas construidas</h3>${state.factories.map((f,j)=>{let x=factoryTypes.find(t=>t.id===f.id);return `<div class="item"><b>${x.name}</b><p>${x.recipe}</p>${f.id==="arroz"?`<button onclick="processRice(${j},100)">Producir sacos de 100 kg</button><button onclick="processRice(${j},50)">Producir sacos de 50 kg</button>`:""}${f.id==="cigarros"?`<button onclick="processCigarettes(${j})">Fabricar cajas de cigarros</button>`:""}${f.id==="cafe"?`<button onclick="processCoffee(${j},1000)">Empacar 1 kg</button><button onclick="processCoffee(${j},500)">Empacar 500 g</button><button onclick="processCoffee(${j},250)">Empacar 250 g</button>`:""}${f.id==="chocolate"?`<button onclick="processChocolate(${j})">Fabricar barras (requiere leche y cacao)</button>`:""}</div>`}).join("")}`:"");
+ const stocks=Object.keys(state.farmStock).filter(k=>state.farmStock[k]>0);
+ $("farmStock").innerHTML=`<div class="item"><b>Electricidad: ${state.gridPower===false?"Desconectada":"Conectada"}</b><button onclick="toggleFactoryPower()">${state.gridPower===false?"Conectar":"Desconectar"} electricidad</button><small>La producción de las fábricas se detiene sin electricidad.</small><button onclick="buyNylon()">Comprar 1 kg de nylon · 200 CUP</button></div>`+(stocks.map(k=>`<div class="item"><b>${k}</b><p>Almacén: ${Number(state.farmStock[k].toFixed(2))}</p><button onclick="sellFarmStock('${k}')">Vender todo</button></div>`).join("")||"<p>El almacén está vacío. Avanza un día para producir.</p>");
+}
+function buyFarm(type,size){farmInit();const f=farmTypes.find(x=>x.id===type),z=farmSizes.find(x=>x.id===size);if(!f||!z)return;const cost=farmPrice(f,z);if(!spend(cost))return;state.farms.push({type,size,province:state.province,crops:f.products.slice(0,1),factories:[]});log("Compraste "+f.name+" ("+z.name+").");save();renderFarms();notify("¡Finca comprada!");}
+function setFarmCrops(i){const f=state.farms[i],d=farmTypes.find(x=>x.id===f.type),z=farmSizes.find(x=>x.id===f.size),el=$("farmCrop"+i),selected=Array.from(el.selectedOptions).map(x=>x.value);if(!selected.length||selected.length>z.crops)return notify("Selecciona entre 1 y "+z.crops+" cultivos.");f.crops=selected;save();renderFarms();}
+function buildFactory(i,id){farmInit();const farm=state.farms[i],x=factoryTypes.find(t=>t.id===id),z=farmSizes.find(t=>t.id===farm.size);if(!farm||!x||!z)return;const used=farm.factories.reduce((n,k)=>n+(factoryTypes.find(t=>t.id===k)?.area||0),0);if(used+x.area>z.area)return notify("No hay suficiente terreno libre.");if(!spend(x.cost))return;farm.factories.push(id);state.factories.push({id,farm:i,province:farm.province});log("Construiste "+x.name+".");save();renderFarms();notify("Fábrica construida.");}
+function toggleFactoryPower(){farmInit();state.gridPower=state.gridPower===false;save();renderFarms();}
+function farmProductionDay(){farmInit();state.farms.forEach(f=>{const d=farmTypes.find(x=>x.id===f.type),z=farmSizes.find(x=>x.id===f.size),crops=f.crops||d.products.slice(0,1),total=d.rate*z.mult*24,each=total/Math.max(1,crops.length);crops.forEach(c=>state.farmStock[c]=(state.farmStock[c]||0)+each);});}
+function sellFarmStock(product){farmInit();const amount=state.farmStock[product]||0;if(amount<=0)return;const d=farmTypes.find(x=>x.products.includes(product));const price=d?(d.prices?.[product]??d.price):finishedPrices[product];if(!price)return notify("Todavía no tiene precio de venta.");const total=Math.floor(amount*price);state.money+=total;state.farmStock[product]=0;log("Vendiste "+amount.toFixed(2)+" "+product+" por "+fmt(total)+".");save();renderFarms();notify("Venta realizada: "+fmt(total));}
+function processRice(j,bag){farmInit();if(state.gridPower===false)return notify("La fábrica no tiene electricidad.");const f=state.factories[j];if(!f||f.id!=="arroz")return;const kg=Math.floor((state.farmStock.arroz||0)/100)*100;if(kg<100)return notify("Necesitas al menos 100 kg de arroz.");const count=kg/bag,product=bag===100?"saco de arroz 100 kg":"saco de arroz 50 kg";state.farmStock.arroz-=kg;state.farmStock[product]=(state.farmStock[product]||0)+count;log("Procesaste "+kg+" kg de arroz.");save();renderFarms();}
+function processCigarettes(j){farmInit();if(state.gridPower===false)return notify("La fábrica no tiene electricidad.");const f=state.factories[j];if(!f||f.id!=="cigarros")return;const kg=Math.floor(state.farmStock.tabaco||0);if(!kg)return notify("No tienes tabaco en el almacén.");const cost=kg*30;if(!spend(cost))return;state.farmStock.tabaco-=kg;state.farmStock["caja de 20 cigarros"]=(state.farmStock["caja de 20 cigarros"]||0)+kg;log("Fabricaste "+kg+" cajas de cigarros.");save();renderFarms();}
+function processCoffee(j,grams){farmInit();if(state.gridPower===false)return notify("La fábrica no tiene electricidad.");const f=state.factories[j];if(!f||f.id!=="cafe")return;const kg=grams/1000;if((state.farmStock["café"]||0)<kg)return notify("No tienes suficiente café en grano.");if((state.farmStock.nylon||0)<.05)return notify("Necesitas 50 g de nylon por paquete; compra nylon primero.");state.farmStock["café"]-=kg;state.farmStock.nylon-=.05;const product="paquete de café "+(grams===1000?"1 kg":grams+" g");state.farmStock[product]=(state.farmStock[product]||0)+1;log("Empacaste "+product+".");save();renderFarms();}
+function buyNylon(){farmInit();if(!spend(200))return;state.farmStock.nylon=(state.farmStock.nylon||0)+1;log("Compraste 1 kg de nylon.");save();renderFarms();}
+function processChocolate(j){farmInit();if(state.gridPower===false)return notify("La fábrica no tiene electricidad.");const f=state.factories[j];if(!f||f.id!=="chocolate")return;const bars=Math.floor(Math.min((state.farmStock.cacao||0)/.2,(state.farmStock.leche||0)/.5));if(!bars)return notify("Necesitas cacao y leche: 0,2 kg y 0,5 litros por barra.");state.farmStock.cacao-=bars*.2;state.farmStock.leche-=bars*.5;state.farmStock["barra de chocolate"]=(state.farmStock["barra de chocolate"]||0)+bars;log("Fabricaste "+bars+" barras de chocolate.");save();renderFarms();}
+const originalAdvanceForFarms=advance;
+advance=function(){farmInit();originalAdvanceForFarms();farmProductionDay();save();renderFarms();};
+const originalStartForFarms=start;
+start=function(){originalStartForFarms();farmInit();save();renderFarms();};
+const originalRenderForFarms=render;
+render=function(){originalRenderForFarms();if(state){farmInit();renderFarms();}};
+

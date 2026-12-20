@@ -24,3 +24,10 @@
 .transport-block{background:#edf4f7;border-radius:12px;padding:12px;margin:10px 0}
 .transport-block h3{margin:2px 0 6px}.transport-block p{font-size:13px;color:#607586}
 @media(max-width:380px){.creator-grid{grid-template-columns:1fr}.creator-preview{min-height:145px}.avatar-preview{height:100px}}
+
+/* Sistema de fincas y fábricas */
+#farmMarket .item button,#myFarms .item button,#farmStock .item button{display:block;width:100%;margin:6px 0;background:#e2f3eb;color:#086044;font-size:13px}#myFarms select{min-height:90px}#farmStock .item small{display:block;color:#667987;margin-top:6px}.farm-size-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.farm-size-list button{min-width:0}
+
+/* Exploración 3D móvil: geometría ligera y controles grandes. */
+.world-panel{overflow:hidden}.world-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.world-head h2{margin:0 0 5px}.world-head p{margin:0;color:var(--muted,#789);font-size:.9rem}.world-chip{white-space:nowrap;border-radius:20px;padding:6px 10px;background:#dff3e5;color:#17633a;font-size:.78rem;font-weight:700}.zone-label{display:block;margin:14px 0 8px;font-weight:700}.zone-label select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #9baebc;border-radius:10px;background:#fff;color:#142b3b;font:inherit}.world-title{font-weight:800;margin:8px 0}.world-panel canvas{display:block;width:100%;height:clamp(270px,58vw,390px);background:#91c4d5;border-radius:13px;touch-action:pan-y;outline:1px solid #a7bac4}.world-controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:10px 0;color:#536b78;font-size:.8rem}.near-info{padding:10px 12px;margin:8px 0;border-radius:10px;background:#eef5f7;color:#17384a;font-weight:600}.world-fallback{color:#9b3a2c;font-size:.85rem}.world-panel button{margin-top:6px}.world-panel button:disabled{opacity:.6}.world-panel .tiny{margin-bottom:0}
+.world-panel canvas{touch-action:none}

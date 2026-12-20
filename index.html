@@ -49,8 +49,10 @@
       <button class="tab" data-tab="work">Trabajo</button>
       <button class="tab" data-tab="study">Estudiar</button>
       <button class="tab" data-tab="business">Negocios</button>
+      <button class="tab" data-tab="farms">Fincas y fábricas</button>
       <button class="tab" data-tab="travel">Viajar</button>
       <button class="tab" data-tab="transport">Transporte</button>
+      <button class="tab" data-tab="cars">Autos</button>
       <button class="tab" data-tab="shop">Comprar</button>
     </nav>
     <section id="city" class="tabpage">
@@ -77,11 +79,19 @@
     <section id="business" class="tabpage hidden">
       <div class="panel"><h2>🏪 Abrir un negocio</h2><p>Compra un local, cumple los requisitos y recibe ganancias al terminar cada día.</p><div id="businesses" class="cards"></div><h3>Mis negocios</h3><div id="myBusinesses"></div></div>
     </section>
+    <section id="farms" class="tabpage hidden">
+      <div class="panel"><h2>🌾 Fincas y fábricas</h2><p>Compra fincas, elige cultivos y produce materias primas. Cada día del juego equivale a 24 horas de producción.</p><div id="farmMarket"></div></div>
+      <div class="panel"><h3>🏡 Mis fincas y fábricas</h3><div id="myFarms"></div></div>
+      <div class="panel"><h3>📦 Almacén y mercado</h3><div id="farmStock"></div></div>
+    </section>
     <section id="travel" class="tabpage hidden">
       <div class="panel"><h2>🚌 Viajar por Cuba</h2><p>Elige una provincia. El viaje cuesta dinero y consume energía.</p><div id="destinations" class="cards"></div></div>
     </section>
     <section id="transport" class="tabpage hidden">
       <div class="panel"><h2>🚌 Transporte de Cuba</h2><p>Viaja en guagua entre provincias o muévete por tu ciudad en transporte local.</p><div id="transportOptions" class="cards"></div></div>
+    </section>
+    <section id="cars" class="tabpage hidden">
+      <div class="panel"><h2>🚘 Concesionario de autos</h2><p>Compra vehículos clásicos cubanos, autos modernos y deportivos. Los deportivos más caros tienen unidades limitadas.</p><div id="carMarket" class="cards"></div><h3>Mis autos</h3><div id="myCars"></div></div>
     </section>
     <section id="shop" class="tabpage hidden">
       <div class="panel"><h2>🛒 Comprar</h2><p>Compra alimentos, mejora tu casa o adquiere una vivienda.</p><div id="shopping" class="cards"></div></div>
@@ -100,5 +110,6 @@
 </div>
 <div id="toast" class="toast hidden"></div>
 <script src="game.js"></script>
+<script src="world3d.js"></script>
 </body>
 </html>
