@@ -455,4 +455,3 @@ const originalStartForFarms=start;
 start=function(){originalStartForFarms();farmInit();save();renderFarms();};
 const originalRenderForFarms=render;
 render=function(){originalRenderForFarms();if(state){farmInit();renderFarms();}};
-
