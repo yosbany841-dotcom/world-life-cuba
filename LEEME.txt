@@ -4,18 +4,21 @@ CONTENIDO
 - index.html: pantalla y estructura del juego.
 - game.js: sistemas de la partida, economía, provincias, autos y negocios.
 - style.css: interfaz adaptable a móvil.
-- world3d.js: escena 3D WebGL ligera, movimiento tocando el suelo y entrada/salida de interiores de muestra.
+- world3d.js: escena 3D WebGL ligera, tres municipios/zona seleccionables por territorio, edificios identificados y central termoeléctrica de muestra.
+- Interfaz: mapa como pantalla principal, teléfono flotante abajo y acceso Autobús arriba.
+- Electricidad: aplicación dentro del teléfono con estado de red, apagones aleatorios y compra de generador doméstico.
 
 COMO USAR
 1. Descomprime el ZIP.
 2. Sube los cuatro archivos (index.html, game.js, style.css y world3d.js) juntos a la misma carpeta de tu web.
 3. Abre la web en Chrome actualizado y comienza o continúa la partida.
-4. En la pestaña Ciudad, toca una zona del suelo para caminar.
+4. Al entrar en la partida, el mapa ocupa la pantalla. Toca una zona del suelo para caminar.
 5. Acércate a un edificio y pulsa Entrar. Usa Salir a la calle para regresar.
-6. El selector permite cambiar entre la capital y tres zonas adicionales de la provincia actual.
+6. El selector permite cambiar entre tres municipios/zona de cada uno de los 16 territorios. El botón Autobús de arriba abre Transporte.
 
 OPTIMIZACION
 La escena usa WebGL nativo, geometría sencilla, sin librerías externas, sin texturas grandes y con resolución limitada para móviles. Está diseñada para buscar más de 30 FPS en equipos compatibles, pero el rendimiento real depende del teléfono, navegador, temperatura y otras aplicaciones; no se puede garantizar una cifra fija.
 
 ALCANCE DE ESTA PRIMERA ETAPA
 Cada provincia tiene cuatro zonas seleccionables y una escena urbana 3D ligera de demostración con hospital, mercado, escuela, casa y cafetería. Los interiores son prototipos sencillos. Todavía falta construir mapas calle por calle y diseños interiores únicos y fieles para cada localidad. El movimiento implementado es caminar tocando el suelo; correr y conducir se añadirán en etapas posteriores.
+\n\nNOTA DE ALCANCE\nEsta versión conserva la escena WebGL ligera y los modelos geométricos sencillos de la base. Los edificios, la central y los personajes no son fotorrealistas ni tienen pelo de mechones individuales. La red eléctrica es una simulación de juego, no un modelo técnico real del SEN cubano.\n

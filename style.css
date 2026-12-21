@@ -31,3 +31,29 @@
 /* Exploración 3D móvil: geometría ligera y controles grandes. */
 .world-panel{overflow:hidden}.world-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.world-head h2{margin:0 0 5px}.world-head p{margin:0;color:var(--muted,#789);font-size:.9rem}.world-chip{white-space:nowrap;border-radius:20px;padding:6px 10px;background:#dff3e5;color:#17633a;font-size:.78rem;font-weight:700}.zone-label{display:block;margin:14px 0 8px;font-weight:700}.zone-label select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #9baebc;border-radius:10px;background:#fff;color:#142b3b;font:inherit}.world-title{font-weight:800;margin:8px 0}.world-panel canvas{display:block;width:100%;height:clamp(270px,58vw,390px);background:#91c4d5;border-radius:13px;touch-action:pan-y;outline:1px solid #a7bac4}.world-controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:10px 0;color:#536b78;font-size:.8rem}.near-info{padding:10px 12px;margin:8px 0;border-radius:10px;background:#eef5f7;color:#17384a;font-weight:600}.world-fallback{color:#9b3a2c;font-size:.85rem}.world-panel button{margin-top:6px}.world-panel button:disabled{opacity:.6}.world-panel .tiny{margin-bottom:0}
 .world-panel canvas{touch-action:none}
+
+/* Modo de juego: el mapa ocupa la pantalla completa y el teléfono queda flotante. */
+.top-actions{display:flex;align-items:center;gap:9px}.bus-top{background:#f4c542;color:#253746;padding:8px 11px;font-size:12px;box-shadow:0 2px 8px #0003}
+#gameScreen .profile,#gameScreen .tabs{display:none!important}
+#city{position:static}
+#city>.panel:not(#worldPanel){display:none!important}
+#worldPanel{position:fixed;z-index:2;top:62px;left:0;right:0;bottom:0;margin:0!important;border-radius:0;padding:10px 10px 76px;background:#dcecf0;display:flex;flex-direction:column;gap:7px;box-shadow:none;overflow:auto}
+#worldPanel .world-head{flex:0 0 auto}
+#worldPanel .zone-label{margin:2px 0;font-size:12px}
+#worldPanel .zone-label select{padding:7px;margin-top:3px}
+#worldPanel .world-title{margin:0;font-size:15px}
+#worldPanel canvas{height:clamp(250px,calc(100dvh - 250px),620px);min-height:230px;flex:1 1 auto}
+#worldPanel .world-controls{margin:0}
+#worldPanel .near-info{margin:0;padding:7px 9px;font-size:12px}
+#worldPanel button{margin:0;padding:9px}
+#worldPanel .tiny{margin:0}
+.phone-fab{z-index:8;bottom:14px;right:14px;box-shadow:0 5px 18px #0005}
+.phone-modal{z-index:12}
+@media(max-width:480px){.topbar{padding:9px 10px}.topbar small{font-size:10px}.bus-top{font-size:11px;padding:7px 8px}.topstats{font-size:12px}#worldPanel{top:54px;padding:8px 8px 72px}#worldPanel canvas{height:calc(100dvh - 260px)}}
+
+.building-name-strip{display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding:2px 0 5px;font-size:10px;color:#18384a}
+.building-name-strip span{background:#fff;border:1px solid #b8cbd3;border-radius:7px;padding:4px 6px;font-weight:750}
+#gameScreen.transport-open #worldPanel{display:none!important}
+#gameScreen.transport-open #transport{display:block!important;position:fixed;z-index:4;top:62px;left:0;right:0;bottom:0;overflow:auto;margin:0;padding:12px;background:#eef3f7}
+#gameScreen.transport-open #transport .panel{max-width:760px;margin:0 auto 12px}
+@media(max-width:480px){#gameScreen.transport-open #transport{top:54px}}

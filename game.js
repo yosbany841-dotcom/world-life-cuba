@@ -246,7 +246,8 @@ function buyCar(id){
 function provinceName(id){return provinces.find(p=>p.id===id)?.name||id;}
 function card(title,desc,button,disabled,action){return `<div class="item"><h3>${title}</h3><p>${desc}</p><button ${disabled?"disabled":""} onclick="${action}">${button}</button></div>`;}
 function spend(n){if(state.money<n){notify("No tienes suficiente dinero.");return false;}state.money-=n;return true;}
-function advance(){state.day++;state.energy=Math.min(100,state.energy+35);let total=0;state.businesses.forEach(b=>total+=b.income);if(total){state.money+=total;log("Tus negocios generaron "+fmt(total)+".");}if(state.study){state.study.progress++;if(state.study.progress>=state.study.days){state.career.push(state.study.id);let c=courses.find(x=>x.id===state.study.id);log("Terminaste tus estudios de "+c.name+".");state.study=null;notify("¡Carrera completada!");}}let change=Math.floor(Math.random()*21)-10;state.usd=Math.max(250,Math.min(400,state.usd+change));save();notify("Comenzó el día "+state.day+".");}
+function buyHomeGenerator(){if(state.generator)return notify("Ya tienes un generador.");if(!spend(85000))return;state.generator=true;save();openApp("electricity");notify("Generador instalado en tu vivienda.");}
+function advance(){state.day++;if(typeof state.blackout!=="boolean")state.blackout=false;state.blackout=Math.random()<0.24;if(state.blackout){log("⚡ Hubo un apagón en tu municipio por déficit de generación.");if(state.generator)log("Tu generador mantuvo la electricidad de tu vivienda.");}else{log("⚡ El servicio eléctrico se mantiene estable.");}state.energy=Math.min(100,state.energy+35);let total=0;state.businesses.forEach(b=>total+=b.income);if(total){state.money+=total;log("Tus negocios generaron "+fmt(total)+".");}if(state.study){state.study.progress++;if(state.study.progress>=state.study.days){state.career.push(state.study.id);let c=courses.find(x=>x.id===state.study.id);log("Terminaste tus estudios de "+c.name+".");state.study=null;notify("¡Carrera completada!");}}let change=Math.floor(Math.random()*21)-10;state.usd=Math.max(250,Math.min(400,state.usd+change));save();notify("Comenzó el día "+state.day+".");}
 function workJob(name){
  let j=jobs.find(x=>x.name===name);if(!j)return;
  if(j.req&&!state.career.includes(j.req))return notify("Necesitas completar los estudios requeridos.");
@@ -302,7 +303,7 @@ const appIcons=[
  ["CompraCuba","🛍️","shopping"],["Casas Cuba","🏠","houses"],["TaxiCuba","🚕","taxi"],
  ["Cuba Maps","🗺️","maps"],["Clima Cuba","🌦️","weather"],["Noticias Cuba","📰","news"],
  ["Citas","❤️","dating"],["Música","🎧","music"],["Mi Familia","👨‍👩‍👧","family"],
- ["Mi Salud","🏥","health"],["Transporte Cuba","🚌","transport"]
+ ["Mi Salud","🏥","health"],["Transporte Cuba","🚌","transport"],["Electricidad Cuba","⚡","electricity"]
 ];
 function ensurePhoneData(){
  if(!state)return;
@@ -377,6 +378,10 @@ function openApp(app){
   appBack("🎧 Música",`<div class="app-card"><b>Reproductor del juego</b><p>Elige un ambiente musical para acompañar tu partida.</p><button onclick="notify('Música ambiental seleccionada.')">Música tranquila</button><button onclick="notify('Música urbana seleccionada.')">Música urbana</button></div>`);
  }else if(app==="family"){
   appBack("👨‍👩‍👧 Mi Familia",`<div class="app-card"><b>Tu familia</b><p>Tu personaje: ${state.name}</p><p>${state.homeType==="Casa de los abuelos"?"Vives con tus abuelos.":"Información familiar disponible en tu perfil."}</p></div>`);
+ }else if(app==="electricity"){
+  if(typeof state.blackout!=="boolean")state.blackout=false;
+  if(typeof state.generator!=="boolean")state.generator=false;
+  appBack("⚡ Sistema eléctrico de Cuba",`<div class="app-card"><b>Estado del servicio</b><h2>${state.blackout&&!state.generator?"🔴 Apagón": "🟢 Servicio eléctrico"}</h2><p>${state.blackout&&!state.generator?"Tu zona está sin corriente. La termoeléctrica está fuera de servicio o no cubre la demanda.":"La red eléctrica está suministrando corriente a tu municipio."}</p><p>Central termoeléctrica: ${state.blackout?"Avería o déficit de generación":"En funcionamiento"}</p></div><div class="app-card"><b>Comprar generador para tu casa</b><p>Respaldo eléctrico independiente para reducir el efecto de los apagones.</p><b>Precio: 85 000 CUP</b><button onclick="buyHomeGenerator()">Comprar generador</button><p>${state.generator?"Ya tienes un generador instalado.": "No tienes respaldo propio."}</p></div><div class="app-card"><b>Red nacional</b><p>Las centrales termoeléctricas producen electricidad que viaja por líneas y subestaciones hasta los municipios. En el mapa puedes visitar la central de demostración.</p></div>`);
  }else if(app==="health"){
   appBack("🏥 Mi Salud",`<div class="app-card"><b>Servicios médicos</b><p>Centro de salud de ${province().city}.</p><p>Estado de energía: ${state.energy}%.</p><button onclick="notify('Has solicitado una cita médica en el juego.')">Solicitar cita médica</button></div>`);
  }
@@ -455,3 +460,4 @@ const originalStartForFarms=start;
 start=function(){originalStartForFarms();farmInit();save();renderFarms();};
 const originalRenderForFarms=render;
 render=function(){originalRenderForFarms();if(state){farmInit();renderFarms();}};
+

@@ -3,15 +3,22 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const zones={
- pinar:['Pinar del Río','Viñales','Consolación del Sur','San Juan y Martínez'],habana:['La Habana','Habana Vieja','Centro Habana','Vedado'],artemisa:['Artemisa','Mariel','San Antonio de los Baños','Bauta'],matanzas:['Matanzas','Varadero','Cárdenas','Ciénaga de Zapata'],isla:['Nueva Gerona','Santa Fe','La Demajagua','Punta del Este'],
- cienfuegos:['Cienfuegos','Palmira','Cumanayagua','Cruces'],villaclara:['Santa Clara','Remedios','Caibarién','Sagua la Grande'],ciego:['Ciego de Ávila','Morón','Cayo Coco','Cayo Guillermo'],mayabeque:['San José de las Lajas','Güines','Santa Cruz del Norte','Melena del Sur'],sspiritus:['Sancti Spíritus','Trinidad','Yaguajay','Cabaiguán'],camaguey:['Camagüey','Florida','Nuevitas','Santa Cruz del Sur'],lastunas:['Las Tunas','Puerto Padre','Manatí','Jobabo'],holguin:['Holguín','Gibara','Banes','Guardalavaca'],granma:['Bayamo','Manzanillo','Niquero','Pilón'],santiago:['Santiago de Cuba','Palma Soriano','Contramaestre','El Cobre'],guantanamo:['Guantánamo','Baracoa','Maisí','Yateras']
+ pinar:['Pinar del Río','Viñales','Consolación del Sur'],habana:['Habana Vieja','Centro Habana','Vedado'],
+ artemisa:['Artemisa','Mariel','San Antonio de los Baños'],matanzas:['Matanzas','Varadero','Cárdenas'],
+ isla:['Nueva Gerona','Santa Fe','La Demajagua'],cienfuegos:['Cienfuegos','Palmira','Cumanayagua'],
+ villaclara:['Santa Clara','Remedios','Caibarién'],ciego:['Ciego de Ávila','Morón','Chambas'],
+ mayabeque:['San José de las Lajas','Güines','Santa Cruz del Norte'],sspiritus:['Sancti Spíritus','Trinidad','Yaguajay'],
+ camaguey:['Camagüey','Florida','Nuevitas'],lastunas:['Las Tunas','Puerto Padre','Manatí'],
+ holguin:['Holguín','Gibara','Banes'],granma:['Bayamo','Manzanillo','Niquero'],
+ santiago:['Santiago de Cuba','Palma Soriano','Contramaestre'],guantanamo:['Guantánamo','Baracoa','Maisí']
 };
 const buildings=[
  {id:'hospital',name:'Hospital provincial',kind:'hospital',x:-4,z:-3,emoji:'🏥',inside:'Hospital',items:['Recepción','Sala de espera','Consultorio','Farmacia']},
  {id:'market',name:'Mercado',kind:'market',x:4,z:-3,emoji:'🛒',inside:'Mercado',items:['Mostrador','Estanterías','Caja']},
  {id:'school',name:'Escuela',kind:'school',x:-4,z:4,emoji:'🏫',inside:'Escuela',items:['Aula','Pizarra','Biblioteca']},
  {id:'home',name:'Casa',kind:'home',x:4,z:4,emoji:'🏠',inside:'Casa',items:['Sala','Cocina','Habitación']},
- {id:'cafe',name:'Cafetería',kind:'cafe',x:0,z:-7,emoji:'☕',inside:'Cafetería',items:['Mostrador','Mesas','Cocina']}
+ {id:'cafe',name:'Cafetería',kind:'cafe',x:0,z:-7,emoji:'☕',inside:'Cafetería',items:['Mostrador','Mesas','Cocina']},
+ {id:'power',name:'Central termoeléctrica',kind:'power',x:9,z:5,emoji:'⚡',inside:'Central eléctrica',items:['Sala de control','Generadores','Transformadores']}
 ];
 let gl,canvas,program,worldBuffer,worldCount,playerBuffer,playerCount,loc={x:0,z:0},target=null,last=0,raf=0,active=false,inside=null,zoneIndex=0,sceneKey='',dpr=1;
 const vs=`attribute vec3 aPos; attribute vec3 aColor; uniform mat4 uMvp; varying vec3 vColor; void main(){gl_Position=uMvp*vec4(aPos,1.0);vColor=aColor;}`;
@@ -30,7 +37,10 @@ function buildScene(){let a=[];if(inside){addBox(a,0,-0.2,12,.15,12,[.72,.66,.52
   // Manzanas sencillas con calles anchas y aceras.
   a.push(...cube(0,-.16,0,28,.12,28,[.35,.56,.31]));a.push(...cube(0,-.08,0,8,.12,28,[.25,.27,.29]));a.push(...cube(0,-.07,0,28,.12,5,[.25,.27,.29]));
   a.push(...cube(0,.01,0,.16,.04,28,[.85,.76,.38]));a.push(...cube(0,.01,0,28,.04,.14,[.85,.76,.38]));
-  buildings.forEach((b,i)=>{let cols={hospital:[.82,.84,.86],market:[.83,.62,.3],school:[.88,.75,.39],home:[.75,.42,.3],cafe:[.72,.34,.2]};a.push(...cube(b.x,0,b.z,3.2,2.3,3.2,cols[b.kind]));a.push(...cube(b.x,2.3,b.z,3.25,.16,3.25,[.45,.22,.17]));a.push(...cube(b.x,0.7,b.z+1.62,.8,1.3,.08,[.28,.48,.65]));});
+  buildings.forEach((b,i)=>{let cols={hospital:[.82,.84,.86],market:[.83,.62,.3],school:[.88,.75,.39],home:[.75,.42,.3],cafe:[.72,.34,.2],power:[.48,.5,.55]};a.push(...cube(b.x,0,b.z,3.2,2.3,3.2,cols[b.kind]));a.push(...cube(b.x,2.3,b.z,3.25,.16,3.25,[.45,.22,.17]));a.push(...cube(b.x,0.7,b.z+1.62,.8,1.3,.08,[.28,.48,.65]));
+    a.push(...cube(b.x,2.85,b.z,2.9,.28,.12,[.96,.91,.68]));
+    if(b.kind==='power'){a.push(...cube(b.x-0.9,3.0,b.z-0.9,.55,3.2,.55,[.55,.56,.58]));a.push(...cube(b.x+0.9,3.0,b.z-0.9,.55,3.2,.55,[.55,.56,.58]));}
+   });
   // Palmeras y árboles low-poly
   [[-10,-9],[10,-9],[-10,9],[10,9],[-7,0],[7,0]].forEach(([x,z])=>{a.push(...cube(x,0,z,.28,1.3,.28,[.38,.24,.12]));a.push(...cube(x,1.1,z,1.5,1.3,1.5,[.16,.43,.2]));});
  }
@@ -49,7 +59,7 @@ function currentZone(){let st=window.getWlcState?window.getWlcState():null;let p
 function changeZone(){zoneIndex=Number($('zoneSelect').value)||0;loc={x:0,z:0};target=null;$('worldTitle').textContent=currentZone();if(inside)exit();else{worldBuffer=buildScene();$('zoneCaption').textContent='Zona: '+currentZone();}}
 function pointer(ev){if(inside)return;let rect=canvas.getBoundingClientRect(),nx=((ev.clientX-rect.left)/rect.width)*2-1,ny=1-((ev.clientY-rect.top)/rect.height)*2,aspect=canvas.width/canvas.height,proj=perspective(Math.PI/3,aspect,.1,70),view=lookAt([loc.x,13,loc.z+12],[loc.x,0,loc.z],[0,1,0]),inv=invert(matMul(proj,view));if(!inv)return;let pt=unproject(nx,ny,inv);pt.x=Math.max(-12,Math.min(12,pt.x));pt.z=Math.max(-12,Math.min(12,pt.z));target=pt;}
 function renderZones(){let st=window.getWlcState?window.getWlcState():null;let p=st&&st.province,arr=zones[p]||[st&&st.city||'Ciudad','Zona 2','Zona 3','Zona 4'];$('zoneSelect').innerHTML=arr.map((z,i)=>`<option value="${i}">${i===0?'Capital: ':''}${z}</option>`).join('');zoneIndex=0;$('worldTitle').textContent=arr[0];$('zoneCaption').textContent='Zona: '+arr[0];}
-function addUI(){let city=$('city');if(!city||$('worldPanel'))return;let panel=document.createElement('div');panel.id='worldPanel';panel.className='panel world-panel';panel.innerHTML=`<div class="world-head"><div><h2>🌎 Explorar ciudad en 3D</h2><p id="worldHint">Toca el suelo para caminar. Acércate a un edificio para entrar.</p></div><span class="world-chip">3D ligero</span></div><label class="zone-label">Zona que quieres explorar<select id="zoneSelect"></select></label><div class="world-title" id="worldTitle"></div><canvas id="worldCanvas" aria-label="Ciudad 3D. Toca el suelo para mover al personaje"></canvas><div id="worldFallback" class="world-fallback"></div><div class="world-controls"><span>👆 Toca el suelo para caminar</span><span>🚶 Solo caminar por ahora</span></div><div class="near-info" id="nearInfo">Toca el suelo para caminar.</div><button id="enterBuilding" class="primary full" disabled>Acércate a un edificio</button><button id="exitBuilding" class="secondary full hidden">🚪 Salir a la calle</button><p class="tiny" id="zoneCaption"></p>`;let before=city.querySelector('.panel:nth-child(2)');city.insertBefore(panel,before||null);$('zoneSelect').addEventListener('change',changeZone);$('exitBuilding').addEventListener('click',exit);$('worldCanvas').addEventListener('pointerdown',pointer);}
+function addUI(){let city=$('city');if(!city||$('worldPanel'))return;let panel=document.createElement('div');panel.id='worldPanel';panel.className='panel world-panel';panel.innerHTML=`<div class="world-head"><div><h2>🌎 Explorar ciudad en 3D</h2><p id="worldHint">Toca el suelo para caminar. Acércate a un edificio para entrar.</p></div><span class="world-chip">3D ligero</span></div><label class="zone-label">Zona que quieres explorar<select id="zoneSelect"></select></label><div class="world-title" id="worldTitle"></div><div class="building-name-strip"><span>🏥 Hospital</span><span>🛒 Mercado</span><span>🏫 Escuela</span><span>🏠 Casa</span><span>☕ Cafetería</span><span>⚡ Termoeléctrica</span></div><canvas id="worldCanvas" aria-label="Ciudad 3D. Toca el suelo para mover al personaje"></canvas><div id="worldFallback" class="world-fallback"></div><div class="world-controls"><span>👆 Toca el suelo para caminar</span><span>🚶 Solo caminar por ahora</span></div><div class="near-info" id="nearInfo">Toca el suelo para caminar.</div><button id="enterBuilding" class="primary full" disabled>Acércate a un edificio</button><button id="exitBuilding" class="secondary full hidden">🚪 Salir a la calle</button><p class="tiny" id="zoneCaption"></p>`;let before=city.querySelector('.panel:nth-child(2)');city.insertBefore(panel,before||null);$('zoneSelect').addEventListener('change',changeZone);$('exitBuilding').addEventListener('click',exit);$('worldCanvas').addEventListener('pointerdown',pointer);}
 function start(){addUI();if(!canvas)init();renderZones();active=true;if(raf)cancelAnimationFrame(raf);last=0;frame(performance.now());}
 function update(){if(!$('worldPanel'))return;renderZones();if(worldBuffer&&gl){worldBuffer=buildScene();}}
 window.startWorld3D=start;window.updateWorld3D=update;
